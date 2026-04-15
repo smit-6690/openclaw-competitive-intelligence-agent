@@ -1,0 +1,70 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Job {
+  id          String      @id @default(cuid())
+  companyName String
+  region      String?
+  status      JobStatus   @default(PENDING)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  runState    Json?
+  reportJson  Json?
+  reportMd    String?
+  steps       JobStep[]
+  toolCalls   ToolCall[]
+}
+
+model JobStep {
+  id          String      @id @default(cuid())
+  jobId       String
+  stepName    String
+  status      StepStatus  @default(PENDING)
+  attempt     Int         @default(0)
+  input       Json?
+  output      Json?
+  error       String?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  completedAt DateTime?
+  job         Job         @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index([jobId, stepName])
+}
+
+model ToolCall {
+  id         String   @id @default(cuid())
+  jobId       String
+  stepName    String
+  toolName    String
+  provider    String
+  status      String
+  input       Json?
+  output      Json?
+  error       String?
+  startedAt   DateTime
+  endedAt     DateTime
+  job         Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+}
+
+enum JobStatus {
+  PENDING
+  RUNNING
+  NEEDS_REVIEW
+  COMPLETED
+  FAILED
+}
+
+enum StepStatus {
+  PENDING
+  RUNNING
+  RETRYING
+  COMPLETED
+  FAILED
+}

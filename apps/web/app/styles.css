@@ -1,0 +1,260 @@
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at 10% 10%, #1d2a57 0%, transparent 40%),
+    radial-gradient(circle at 90% 0%, #123b4d 0%, transparent 35%),
+    #070b17;
+  color: #e8eeff;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px 20px 40px;
+}
+
+.hero {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.hero-subtitle {
+  margin: 0;
+  max-width: 780px;
+  color: #b8c5f0;
+}
+
+.panel {
+  background: linear-gradient(180deg, rgba(21, 29, 58, 0.92), rgba(12, 18, 40, 0.92));
+  border: 1px solid rgba(108, 139, 255, 0.25);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+}
+
+.panel-inner {
+  padding: 18px;
+}
+
+.section-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.section-grid.two-col {
+  grid-template-columns: minmax(320px, 1fr) minmax(340px, 1fr);
+}
+
+.form-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.label {
+  font-size: 0.88rem;
+  color: #a9b8e8;
+}
+
+.input {
+  width: 100%;
+  background: rgba(9, 13, 30, 0.88);
+  border: 1px solid rgba(122, 147, 255, 0.35);
+  border-radius: 10px;
+  color: #ecf2ff;
+  padding: 11px 12px;
+  outline: none;
+}
+
+.input:focus {
+  border-color: #86a8ff;
+  box-shadow: 0 0 0 3px rgba(98, 146, 255, 0.2);
+}
+
+.btn-primary {
+  border: none;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #08112d;
+  background: linear-gradient(120deg, #8fe3ff, #84a9ff 45%, #c89bff);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.05);
+}
+
+.btn-secondary {
+  border: 1px solid rgba(141, 170, 255, 0.4);
+  border-radius: 10px;
+  padding: 8px 11px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #cfe1ff;
+  background: rgba(17, 25, 54, 0.72);
+}
+
+.btn-secondary:hover {
+  border-color: rgba(166, 190, 255, 0.75);
+}
+
+.jobs-list {
+  display: grid;
+  gap: 10px;
+}
+
+.job-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(128, 150, 255, 0.25);
+  background: rgba(8, 12, 28, 0.65);
+}
+
+.job-meta {
+  display: grid;
+  gap: 2px;
+}
+
+.job-title {
+  font-weight: 600;
+}
+
+.job-time {
+  color: #9aacde;
+  font-size: 0.85rem;
+}
+
+.badge {
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.badge.completed {
+  background: rgba(49, 202, 138, 0.2);
+  color: #69e6ac;
+}
+
+.badge.running {
+  background: rgba(102, 182, 255, 0.2);
+  color: #84d5ff;
+}
+
+.badge.failed {
+  background: rgba(246, 80, 111, 0.2);
+  color: #ff9aaf;
+}
+
+.badge.pending,
+.badge.needs_review {
+  background: rgba(255, 212, 94, 0.2);
+  color: #ffdd87;
+}
+
+.kpi-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.kpi {
+  min-width: 120px;
+  border: 1px solid rgba(132, 157, 255, 0.25);
+  border-radius: 12px;
+  padding: 10px;
+  background: rgba(8, 12, 27, 0.7);
+}
+
+.kpi-label {
+  color: #97a9dc;
+  font-size: 0.8rem;
+}
+
+.kpi-value {
+  margin-top: 4px;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.mono-block {
+  margin: 0;
+  padding: 14px;
+  background: rgba(7, 11, 24, 0.9);
+  border: 1px solid rgba(112, 137, 248, 0.28);
+  border-radius: 12px;
+  white-space: pre-wrap;
+  line-height: 1.55;
+  color: #d9e4ff;
+  overflow: auto;
+}
+
+.simple-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.simple-list li {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(9, 13, 31, 0.75);
+  border: 1px solid rgba(120, 143, 248, 0.22);
+}
+
+.muted {
+  color: #9db0e2;
+}
+
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 860px) {
+  .section-grid.two-col {
+    grid-template-columns: 1fr;
+  }
+}

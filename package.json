@@ -1,0 +1,22 @@
+{
+  "name": "openclaw-competitive-intelligence-agent",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace @openclaw/api\" \"npm run dev --workspace @openclaw/web\"",
+    "build": "npm run build --workspace @openclaw/shared && npm run build --workspace @openclaw/api && npm run build --workspace @openclaw/web",
+    "lint": "npm run lint --workspaces",
+    "typecheck": "npm run typecheck --workspaces",
+    "db:generate": "npm run db:generate --workspace @openclaw/api",
+    "db:migrate": "npm run db:migrate --workspace @openclaw/api",
+    "db:seed": "npm run db:seed --workspace @openclaw/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.3"
+  }
+}
